@@ -1,0 +1,889 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==================== PRÉAMBULE ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{listings}
+\usepackage{tcolorbox}
+
+% Définition des couleurs HEH
+\definecolor{HEHBlue}{RGB}{0, 112, 192}
+\definecolor{HEHRed}{RGB}{220, 20, 60}
+\definecolor{HEHGray}{RGB}{128, 128, 128}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    citecolor=blue!60!black
+}
+
+% Dossier des images
+\graphicspath{{images/}}
+
+\sisetup{output-decimal-marker={,}}
+
+% Style pour les énoncés des questions
+\tcbset{enonce/.style={
+  colback=HEHBlue!5, colframe=HEHBlue!35,
+  fontupper=\small\itshape,
+  left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before skip=8pt, after skip=10pt,
+  boxrule=0.5pt
+}}
+
+% ==================== DOCUMENT ====================
+\begin{document}
+
+% =============================================================================
+%                             PAGE DE GARDE
+% =============================================================================
+\begin{titlepage}
+\begin{center}
+
+% Logos des trois écoles
+\includegraphics[width=0.30\textwidth]{logo-helha}\hspace{0.04\textwidth}%
+\includegraphics[width=0.30\textwidth]{logo-condorcet}\hspace{0.04\textwidth}%
+\includegraphics[width=0.30\textwidth]{logo-third}\\[1.2cm]
+
+{\large Master en sciences de l'ingénieur industriel orientation technologies des données du vivant}\\[0.3cm]
+
+{\large \textsc{Statistiques}}\\[0.5cm]
+
+\rule{\linewidth}{1.5pt}\\[0.4cm]
+{\huge \bfseries Projet de Statistiques\\[0.3cm]
+\large Analyses statistiques descriptives et inférentielles}\\[0.4cm]
+\rule{\linewidth}{1.5pt}\\[2cm]
+
+\noindent
+\begin{minipage}{0.45\textwidth}
+  \begin{flushleft}\large
+    \emph{Auteur~:}\\
+    Rosin Guillaume
+  \end{flushleft}
+\end{minipage}%
+\begin{minipage}{0.45\textwidth}
+  \begin{flushright}\large
+    \emph{Date~:}\\
+    30 Mai 2026
+  \end{flushright}
+\end{minipage}
+
+\vfill
+\end{center}
+\end{titlepage}
+
+\noindent\textit{Sauf mention contraire, le niveau de significativité est de 5\,\%.}
+
+\vspace{1em}
+
+% ============================================================
+\section{Question 1 : Comparaison fumeuses / non-fumeuses}
+% ============================================================
+
+Dans le cadre d'une étude, les taux plasmatiques d'acide ascorbique chez les femmes enceintes ont été comparés entre les fumeuses et les non-fumeuses. Trente-cinq femmes en fin de grossesse, âgées de 19 à 32 ans, ont été sélectionnées pour cette étude. Avant le prélèvement de 20\,mL de sang, il a été demandé aux participantes de ne pas prendre de petit-déjeuner, de ne pas prendre leurs compléments vitaminiques et d'éviter les aliments riches en acide ascorbique.
+
+\begin{tcolorbox}[enonce]
+Déterminez un intervalle de confiance sur la moyenne des taux plasmatiques d'acide ascorbique chez les femmes fumeuses et chez les femmes non-fumeuses.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Intervalles de confiance sur les moyennes}
+% ------------------------------------------------------------
+
+\paragraph{Données.}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lccc}
+		\toprule
+		\textbf{Groupe} & \textbf{n} & \textbf{Moyenne} & \textbf{Écart-type} \\
+		\midrule
+		Fumeuses     & 24 & \SI{0,9158}{mg/100mL} & 0,2144 \\
+		Non-fumeuses & 11 & \SI{0,9418}{mg/100mL} & 0,2757 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Formule.}
+\[
+\text{IC} = \bar{x} \pm t_{\alpha/2\,;\,n-1} \times \frac{s}{\sqrt{n}}
+\]
+où $s$ est l'écart-type de l'échantillon et $n$ le nombre d'observations.
+
+\medskip
+
+Il s'agit d'une comparaison entre 2 moyennes (2 populations différentes), avec échantillons indépendants.
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Fumeuses} : IC = $[0{,}83\,;\,1{,}00]$. On est certain à 95\,\% que la vraie moyenne de la population se trouve entre ces deux bornes.
+	\item \textbf{Non-fumeuses} : IC = $[0{,}76\,;\,1{,}13]$. On est certain à 95\,\% que la vraie moyenne de la population se trouve entre ces deux bornes.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{fig01.png}
+	\caption{Statistiques résumé pour le groupe des fumeuses.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{fig02.png}
+	\caption{Statistiques résumé pour le groupe des non-fumeuses.}
+\end{figure}
+
+\begin{tcolorbox}[enonce]
+En comparant ces intervalles de confiance, que constatez-vous de l'impact du tabagisme sur le taux plasmatique d'acide ascorbique chez les femmes enceintes~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Impact du tabagisme : comparaison des IC}
+% ------------------------------------------------------------
+
+\textbf{Ce qu'on constate :}
+\begin{itemize}[leftmargin=*]
+	\item Les deux intervalles se chevauchent largement, donc on ne peut pas conclure à une différence statistiquement significative entre les deux groupes.
+	\item L'intervalle des non-fumeuses est plus large, leur groupe est donc plus hétérogène (valeurs plus dispersées).
+\end{itemize}
+
+\textbf{Interprétation concrète :}
+\begin{itemize}[leftmargin=*]
+	\item Les fumeuses ont une moyenne contenue dans $[0{,}83\,;\,1{,}00]$.
+	\item Les non-fumeuses ont une moyenne contenue dans $[0{,}76\,;\,1{,}13]$.
+	\item Les deux intervalles partagent une zone commune (entre $0{,}83$ et $1{,}00$).
+\end{itemize}
+
+\textbf{Conclusion :} on ne peut pas affirmer, sur base de ces seuls intervalles de confiance, que le tabagisme a un impact significatif sur le taux plasmatique d'acide ascorbique chez les femmes enceintes. Cela ne veut pas dire qu'il n'y a pas d'effet, mais simplement que cette étude, avec 35 femmes seulement, n'a peut-être pas assez de puissance statistique pour le détecter.
+
+\begin{tcolorbox}[enonce]
+Réalisez un test d'hypothèse bilatéral afin de vérifier l'hypothèse selon laquelle il y aurait une différence de taux plasmatiques d'acide ascorbique chez les femmes fumeuses et les femmes non-fumeuses. Vos conclusions diffèrent-elles du point précédent~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Test d'hypothèse bilatéral}
+% ------------------------------------------------------------
+
+\paragraph{Hypothèses.}
+\begin{itemize}[leftmargin=*]
+	\item $H_0 : \mu_{\text{fumeuses}} = \mu_{\text{non-fumeuses}}$ : pas de différence.
+	\item $H_1 : \mu_{\text{fumeuses}} \neq \mu_{\text{non-fumeuses}}$ : il y a une différence significative (bilatéral).
+\end{itemize}
+
+\paragraph{Conditions du test.}
+\begin{itemize}[leftmargin=*]
+	\item 2 populations indépendantes.
+	\item Échantillon petit ($n = 35$ au total).
+	\item On utilise un test $t$ de Student pour 2 échantillons indépendants.
+\end{itemize}
+
+\paragraph{Règle de décision.}
+\begin{table}[H]
+	\centering
+	\begin{tabular}{ll}
+		\toprule
+		\textbf{Seuil de signification} & \textbf{Décision} \\
+		\midrule
+		$p$-value $< 0{,}05$ & On rejette $H_0$ : différence significative. \\
+		$p$-value $\geq 0{,}05$ & On ne rejette pas $H_0$ : pas de différence significative. \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Puisque les intervalles de confiance se chevauchent, on s'attend à ce que la $p$-value soit supérieure à $0{,}05$ et donc qu'on ne rejette pas $H_0$.
+
+\paragraph{Statistiques EAS.}
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lclc}
+		\toprule
+		\textbf{Fumeuses} & \textbf{Valeur} & \textbf{Non-fumeuses} & \textbf{Valeur} \\
+		\midrule
+		$\bar{x}$ & 0,92 & $\bar{x}$ & 0,94 \\
+		$s$       & 0,21 & $s$       & 0,28 \\
+		$n$       & 24   & $n$       & 11   \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\textbf{Test bilatéral} : $\mu_1 \neq \mu_2$, y a-t-il une différence ?
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig03.png}
+	\caption{Résultat du test $t$ bilatéral comparant les deux groupes.}
+\end{figure}
+
+Comme $p = 0{,}763 > 0{,}05$, on \textbf{ne rejette pas $H_0$}. Il n'existe pas de différence statistiquement significative entre les deux groupes. \textbf{Cette conclusion est cohérente avec celle obtenue par comparaison des IC.}
+
+\begin{tcolorbox}[enonce]
+Vérifiez les deux hypothèses (la normalité des données et l'homogénéité des variances) permettant de valider vos résultats.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Validation des hypothèses (normalité)}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig04.png}
+	\caption{Distribution des données pour le test de normalité.}
+\end{figure}
+
+\paragraph{Test de Shapiro-Wilk.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{fig05.png}
+	\caption{Résultats du test de Shapiro-Wilk.}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+	\item $W = 0{,}940$ et $p = 0{,}522$.
+\end{itemize}
+
+Comme $p = 0{,}522 \gg 0{,}05$, on \textbf{ne rejette pas $H_0$}.
+
+\paragraph{Rappel des hypothèses.}
+\begin{itemize}[leftmargin=*]
+	\item $H_0$ : les données suivent une distribution normale.
+	\item $H_1$ : les données ne suivent pas une distribution normale.
+\end{itemize}
+
+\paragraph{Interprétation concrète.}
+Les taux plasmatiques des non-fumeuses suivent bien une loi normale : l'hypothèse de normalité est validée.  ($p = 0{,}539 \gg 0{,}05$).
+
+% ============================================================
+\section{Question 2 : ANOVA -- Taux d'extraction du polymère}
+% ============================================================
+
+Nous savons que le taux d'extraction d'un certain polymère dépend de la température de réaction et de la quantité de catalyseur utilisée. Une expérience a été menée à quatre niveaux de température et à cinq niveaux de catalyseur. Les taux d'extraction ont été consignés dans le tableau repris dans le fichier \textit{Projet Statistiques.xlsx}, feuille Polymère.
+
+\noindent \textbf{Variables et facteurs :}
+\begin{itemize}[leftmargin=*]
+	\item $Y$ = taux d'extraction du polymère.
+	\item $X_1$ = température de réaction $\in \{50\,°\text{C}\,;\,60\,°\text{C}\,;\,70\,°\text{C}\,;\,80\,°\text{C}\}$.
+	\item $X_2$ = quantité de catalyseur utilisée $\in \{0{,}50\,\%\,;\,0{,}60\,\%\,;\,0{,}70\,\%\,;\,0{,}80\,\%\,;\,0{,}90\,\%\}$.
+\end{itemize}
+
+\noindent Trois effets sont à étudier :
+\begin{enumerate}[leftmargin=*]
+	\item Effet de la température de réaction.
+	\item Effet de la quantité de catalyseur utilisée.
+	\item Effet d'interaction entre la température de réaction et la quantité de catalyseur.
+\end{enumerate}
+
+\noindent L'objectif est de \textbf{maximiser le taux d'extraction du polymère}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{fig06.png}
+	\caption{Plan d'expérience et données brutes.}
+\end{figure}
+
+\begin{tcolorbox}[enonce]
+Faites une analyse de la variance et montrez le tableau récapitulatif de cette analyse ainsi que le tableau reprenant les tests des effets.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Analyse de la variance}
+% ------------------------------------------------------------
+
+\paragraph{Hypothèses globales.}
+\begin{itemize}[leftmargin=*]
+	\item $H_0$ : le modèle n'a pas d'impact, donc aucun des 3 effets n'a d'impact sur la réponse.
+	\item $H_1$ : le modèle a un impact significatif.
+\end{itemize}
+
+On utilise le test de \textbf{Tukey HSD} pour définir le nombre de comparaisons :
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Pour la température (4 groupes)} : $\dfrac{4 \times 3}{2} = 6$ comparaisons (50 vs 60, 50 vs 70, 50 vs 80, 60 vs 70, 60 vs 80, 70 vs 80).
+	\item \textbf{Pour le catalyseur (5 groupes)} : $\dfrac{5 \times 4}{2} = 10$ comparaisons.
+\end{itemize}
+
+\paragraph{Analyse du tableau « Analyse de la variance ».}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{fig07.png}
+	\caption{Tableau d'analyse de la variance (ANOVA).}
+\end{figure}
+
+Le modèle ($F = 54{,}23$ ; $p < 0{,}0001$) est dans son ensemble \textbf{hautement significatif}. Cela signifie qu'au moins un des facteurs (température, catalyseur ou leur interaction) influence le taux d'extraction. \textbf{On rejette $H_0$.}
+
+L'erreur ($CM = 4{,}95$) est la variabilité résiduelle, ce qui n'est pas expliqué par le modèle. Plus cette valeur est petite par rapport au carré moyen du modèle ($268{,}42$), mieux c'est. Ici, le rapport est très favorable.
+
+Le total corrigé ($dl = 59$) confirme qu'on a bien 60 observations au total ($4 \times 5 \times 3 = 60$).
+
+\textbf{En résumé :} le modèle explique une grande partie de la variabilité du taux d'extraction ($5099{,}93$ sur $5297{,}93$ au total), ne laissant que $198$ en erreur résiduelle. C'est un très bon modèle. Comme $p < 0{,}0001 < 0{,}05$, $H_0$ est rejeté : il existe au moins un des trois effets qui a un impact significatif.
+
+\paragraph{Analyse du tableau « Tests des effets ».}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{fig08.png}
+	\caption{Tableau des tests des effets.}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Somme des carrés (SS)} : part de variabilité du taux d'extraction expliquée par chaque facteur. Plus elle est grande, plus le facteur explique de variation.
+	\item \textbf{Rapport $F$} : statistique de test comparant la variance expliquée par le facteur à la variance résiduelle. Formule : $F = (SS_{\text{facteur}}/df) \div MSE$. Plus $F$ est grand, plus l'effet est marqué.
+	\item \textbf{$\text{Prob} > F$ ($p$-value)} : probabilité d'observer un $F$ aussi grand par pur hasard si le facteur n'avait aucun effet. C'est la valeur la plus importante.
+\end{itemize}
+
+\paragraph{Règle de décision.}
+\begin{itemize}[leftmargin=*]
+	\item Si $\text{Prob} > F < 0{,}05$ : l'effet est significatif, on rejette $H_0$.
+	\item Si $\text{Prob} > F \geq 0{,}05$ : l'effet n'est pas significatif.
+\end{itemize}
+
+\textit{NB : Les valeurs significatives sont indiquées avec un astérisque rouge. Dans le tableau, les trois valeurs sont marquées $<\!0{,}0001^*$.}
+
+\paragraph{Interprétation ligne par ligne.}
+
+\textbf{Ligne 1 : Température} ($F = 43{,}77$ ; $p < 0{,}0001$). La température a un effet hautement significatif sur le taux d'extraction. On peut affirmer avec une confiance supérieure à 99,99\,\% qu'au moins une des quatre températures produit un taux d'extraction différent des autres. Le rôle du test de Tukey HSD est de préciser lesquelles diffèrent.
+
+\textbf{Ligne 2 : Catalyseur} ($F = 198{,}39$ ; $p < 0{,}0001$). Le catalyseur a également un effet hautement significatif. $F = 198$ est beaucoup plus grand que $F = 44$ pour la température : le catalyseur est de loin le facteur le plus influent (somme des carrés : 3928 contre 650, soit environ 6 fois plus de variabilité expliquée).
+
+\textbf{Ligne 3 : Température $\times$ Catalyseur} ($F = 8{,}79$ ; $p < 0{,}0001$). L'interaction est significative : l'effet de la température n'est pas le même selon le niveau de catalyseur (et inversement). On ne peut donc pas dire « augmenter la température fait toujours augmenter le taux » : cela dépend du catalyseur utilisé.
+
+\paragraph{Conclusion.} Tous les effets ainsi que l'effet d'interaction ont une $p$-value inférieure à $0{,}05$ : ils ont tous un impact sur la réponse (taux d'extraction du polymère).
+
+\begin{tcolorbox}[enonce]
+En vous basant sur le test du HSD de Tukey et les profileurs des facteurs, pouvez-vous affirmer qu'il existe un effet de la température sur le taux d'extraction~? Si oui, de quelle manière le taux d'extraction est-il influencé~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Effet de la température}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.70\textwidth]{fig09.png}
+	\caption{Tableau des moyennes des moindres carrés par niveau de température.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{fig10.png}
+	\caption{HSD de Tukey -- Différences des moyennes des moindres carrés pour la température.}
+\end{figure}
+
+Les températures 60, 70 et 80\,°C appartiennent au même groupe (A) et sont statistiquement indissociables : leurs différences deux à deux sont toutes inférieures à $0{,}133$ (que j'arrondis à $0{,}15$).
+
+En revanche, la température de 50\,°C constitue un groupe distinct (B), significativement inférieur aux trois autres avec un écart d'environ $7{,}6$ unités. Les trois comparaisons impliquant 50\,°C présentent toutes des intervalles de confiance strictement positifs (par exemple, 60\,°C vs 50\,°C : différence = $7{,}67$ ; IC = $[5{,}49\,;\,9{,}84]$), correspondant à des $p$-values inférieures à $0{,}0001$.
+
+\textbf{Donc, la température a un effet : passer de 50\,°C à 60\,°C augmente significativement le taux d'extraction (\textasciitilde +7,6 points). Au-delà de 60\,°C, le gain est négligeable.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig11.png}
+	\caption{Profileur de prévision en fonction de la température.}
+\end{figure}
+
+Le \textbf{profileur de prévision} confirme visuellement cette interprétation : la courbe du taux d'extraction en fonction de la température montre une augmentation marquée entre 50 et 60\,°C (gain d'environ 7,5 unités), suivie d'un plateau entre 60 et 80\,°C où la pente devient pratiquement nulle.
+
+\paragraph{Conclusion.} Il existe bien un effet significatif de la température sur le taux d'extraction. Cet effet n'est cependant \textbf{pas monotone} : seul le passage de 50\,°C à 60\,°C produit un gain réel de rendement. Au-delà de 60\,°C, augmenter la température n'apporte plus aucune amélioration statistiquement détectable. La température optimale identifiée est donc 60\,°C (économiquement la moins coûteuse parmi le groupe A).
+
+\begin{tcolorbox}[enonce]
+En vous basant sur le test du HSD de Tukey et les profileurs des facteurs, pouvez-vous affirmer que le niveau de catalyseur a un effet sur le taux d'extraction~? Si oui, de quelle manière le taux d'extraction est-il influencé~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Effet du niveau de catalyseur}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.70\textwidth]{fig12.png}
+	\caption{Tableau des moyennes des moindres carrés par niveau de catalyseur.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{fig13.png}
+	\caption{HSD de Tukey -- Différences des moyennes des moindres carrés pour le catalyseur.}
+\end{figure}
+
+L'analyse de la variance a révélé un effet hautement significatif du niveau de catalyseur sur le taux d'extraction ($F(4, 40) = 198{,}39$ ; $p < 0{,}0001$). Avec une valeur $F$ près de cinq fois supérieure à celle de la température et une somme des carrés six fois plus élevée ($3928$ contre $650$), \textbf{le catalyseur constitue de loin le facteur le plus influent du modèle}.
+
+Pour préciser quels niveaux de catalyseur diffèrent réellement entre eux, un test post-hoc de Tukey HSD a été réalisé au seuil $\alpha = 0{,}05$ :
+
+\begin{itemize}[leftmargin=*]
+	\item Les niveaux $0{,}007$ et $0{,}008$ forment le \textbf{groupe A} (le plus performant) : leurs moyennes sont statistiquement équivalentes.
+	\item Les niveaux $0{,}006$ et $0{,}009$ forment le \textbf{groupe B}, également indissociable.
+	\item Le niveau $0{,}005$ constitue à lui seul le \textbf{groupe C}, significativement inférieur à tous les autres niveaux.
+	\item Toutes les comparaisons inter-groupes sont significatives, avec des écarts atteignant $22{,}25$ unités entre les niveaux $0{,}005$ et $0{,}008$.
+\end{itemize}
+
+\textit{Rappel : quand on a un IC à 95\,\%, on a 95\,\% de chance que la différence des moyennes soit comprise entre les bornes (par exemple $[-1{,}93\,;\,3{,}26]$).}
+
+Donc oui, le catalyseur a un effet : le taux augmente de $0{,}005$ à $0{,}008$, puis redescend à $0{,}009$. Le niveau optimal se situe autour de $0{,}007$–$0{,}008$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig14.png}
+	\caption{Profileur de prévision en fonction du niveau de catalyseur.}
+\end{figure}
+
+Le \textbf{profileur de prévision} correspond visuellement à cette interprétation et révèle un comportement intéressant : la courbe du taux d'extraction en fonction du catalyseur présente :
+\begin{itemize}[leftmargin=*]
+	\item une phase de croissance forte entre $0{,}005$ et $0{,}007$ ;
+	\item un maximum (plateau) entre $0{,}007$ et $0{,}008$ ;
+	\item une rechute au-delà de $0{,}008$, le niveau $0{,}009$ retombant au niveau de performance du groupe B.
+\end{itemize}
+
+\paragraph{Conclusion.} Il existe un effet hautement significatif du catalyseur sur le taux d'extraction, et cet effet est \textbf{non monotone}. Le rendement augmente fortement avec la concentration de catalyseur, mais uniquement jusqu'à un optimum situé entre $0{,}007$ et $0{,}008$. Au-delà de ce seuil, augmenter encore la concentration devient contre-productif : le taux d'extraction chute.
+
+\begin{tcolorbox}[enonce]
+En vous basant sur le test du HSD de Tukey et les profileurs des facteurs, comment l'effet de la température est-il influencé par le niveau de catalyseur~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Interaction température $\times$ catalyseur}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{fig15.png}
+	\caption{Résultats par combinaison Température $\times$ Catalyseur (groupes Tukey).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{fig16.png}
+	\caption{Graphiques d'interaction Température $\times$ Catalyseur.}
+\end{figure}
+
+Avec un catalyseur faible (0,5\,\% ou 0,6\,\%) : la température a un effet positif sur tout l'intervalle. Plus la température augmente, plus le taux augmente.
+
+Avec un catalyseur optimal (0,7\,\% ou 0,8\,\%) : la température a un effet positif jusqu'à 60\,°C, puis le taux diminue au-delà de 60\,°C.
+
+Avec un catalyseur élevé (0,9\,\%) : la température a un effet quasi nul. Le taux est quasi stable autour de 56–60 quel que soit le chauffage.
+
+\paragraph{Le graphique d'interaction comme preuve visuelle.}
+
+\textbf{Profils d'interaction} : preuve visuelle de l'interaction. Les courbes ne sont pas parallèles donc l'effet de la température dépend du catalyseur.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig17.png}
+	\caption{Profileur réglé sur 50\,°C / 0,6\,\% (catalyseur faible).}
+\end{figure}
+
+\textbf{Profileur (réglé sur 50\,°C / 0,6\,\%)} : montre la 2\textsuperscript{ème} famille de comportement (catalyseur faible à 0,6\,\%). Le taux augmente continûment de 50 à 80\,°C (de 46 à 64,7) : effet monotone croissant de la température.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{fig18.png}
+	\caption{Profileur réglé sur 50\,°C / 0,6\,\% -- famille catalyseur faible (croissant monotone).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{fig19.png}
+	\caption{Profileur réglé sur 60\,°C / 0,8\,\% -- famille catalyseur optimal (pic à 60\,°C).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig20.png}
+	\caption{Profileur réglé sur 60\,°C / 0,9\,\% (catalyseur élevé).}
+\end{figure}
+
+\textbf{Profileur (réglé sur 60\,°C / 0,8\,\%)} : montre la 1\textsuperscript{ère} famille (catalyseur optimal à 0,8\,\%). On voit clairement le maximum à 60\,°C (taux = 72) puis la baisse à 70 et 80\,°C : effet non monotone avec pic à 60\,°C.
+
+\textbf{Profileur (réglé sur 60\,°C / 0,9\,\%)} : montre la 3\textsuperscript{ème} famille (catalyseur élevé à 0,9\,\%). La courbe de température est quasi plate (entre 56 et 60) : effet quasi nul de la température.
+
+\paragraph{Récapitulatif des comportements.}
+
+\begin{table}[H]
+	\centering
+	\begin{tabular}{lll}
+		\toprule
+		\textbf{Catalyseur} & \textbf{Profileur correspondant} & \textbf{Comportement} \\
+		\midrule
+		0,5\,\% et 0,6\,\% & Image 1 (bas) & Croissant monotone \\
+		0,7\,\% et 0,8\,\% & Image 2 (haut) & Pic à 60\,°C puis baisse \\
+		0,9\,\%            & Image 2 (bas) & Quasi plat \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------
+\subsection{Combinaisons optimales}
+% ------------------------------------------------------------
+
+\begin{tcolorbox}[enonce]
+Quelle(s) combinaison(s) de niveau de catalyseur et de température influence(nt) positivement le taux d'extraction~?
+\end{tcolorbox}
+
+En se basant sur le test de Tukey HSD appliqué à l'interaction Température $\times$ Catalyseur, on peut identifier les combinaisons partageant la lettre A, qui maximisent le taux d'extraction.
+
+\begin{table}[H]
+\centering
+\caption{Combinaisons Température $\times$ Catalyseur du groupe A (Tukey HSD) -- taux d'extraction moyen.}
+\rowcolors{2}{red!20}{white}
+\begin{tabular}{lc}
+\toprule
+\textbf{Combinaison} & \textbf{Taux d'extraction moyen} \\
+\midrule
+\textbf{60\,°C $\times$ 0,8\,\%} & 72,0 \\
+\textbf{60\,°C $\times$ 0,7\,\%} & 70,0 \\
+\textbf{70\,°C $\times$ 0,7\,\%} & 68,3 \\
+\textbf{70\,°C $\times$ 0,8\,\%} & 68,3 \\
+\textbf{80\,°C $\times$ 0,7\,\%} & 66,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{La combinaison 60\,°C / 0,8\,\% maximise le taux d'extraction ($72{,}0$)}. Les combinaisons 60\,°C / 0,7\,\%, 70\,°C / 0,7\,\%, 70\,°C / 0,8\,\% et 80\,°C / 0,7\,\% constituent des alternatives statistiquement équivalentes pouvant être retenues selon des critères économiques.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{fig22.png}
+	\caption{Graphiques d'interaction : Taux en fonction de la Température (par catalyseur) et Taux en fonction du Catalyseur (par température).}
+\end{figure}
+
+\paragraph{Taux en fonction de la température, par niveau de catalyseur.}
+\begin{itemize}[leftmargin=*]
+	\item 0,7\,\% : pic à 60\,°C (taux $\approx 70$).
+	\item 0,8\,\% : pic à 60\,°C (taux $\approx 72$) — \textbf{maximum global}.
+	\item 0,6\,\% : augmente continûment jusqu'à 80\,°C.
+	\item 0,9\,\% : quasi plat.
+	\item 0,5\,\% : toujours bas.
+\end{itemize}
+
+\paragraph{Taux en fonction du catalyseur, par température.}
+\begin{itemize}[leftmargin=*]
+	\item 60\,°C : pic à 0,8\,\% (taux $\approx 72$) — \textbf{maximum global}.
+	\item 70\,°C : pic vers 0,7–0,8\,\%.
+	\item 50\,°C : pic moins prononcé.
+	\item 80\,°C : pic vers 0,6–0,7\,\%.
+\end{itemize}
+
+Les profils d'interaction confirment visuellement les conclusions du test de Tukey HSD : le graphique « Taux en fonction de la Température » montre que les courbes des catalyseurs 0,7\,\% et 0,8\,\% atteignent leur maximum à 60\,°C, ce maximum étant supérieur à toutes les autres combinaisons. Le graphique « Taux en fonction du Catalyseur » confirme que la courbe 60\,°C atteint le pic le plus haut, à un niveau de catalyseur de 0,8\,\%. L'intersection visuelle des deux maxima confirme que la combinaison optimale est bien 60\,°C / 0,8\,\% avec un taux d'extraction de $72{,}0$.
+
+\newpage
+
+\begin{tcolorbox}[enonce]
+Vérifiez les deux hypothèses de l'ANOVA 2 afin de la valider.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Validation des hypothèses de l'ANOVA 2}
+% ------------------------------------------------------------
+
+\paragraph{Hypothèse 1 — Normalité des données par combinaison.}
+
+On suppose que pour chaque combinaison Température $\times$ Catalyseur, les 3 mesures répétées sont distribuées selon une loi normale. Cela signifie que les écarts à la moyenne sont symétriques et que les valeurs très éloignées sont rares.
+
+\textbf{Test de Shapiro-Wilk :}
+\begin{itemize}[leftmargin=*]
+	\item $H_0$ : les données suivent une loi normale.
+	\item $H_1$ : les données ne suivent pas une loi normale.
+\end{itemize}
+
+\textbf{Règle de décision} : on compare la $p$-value au seuil $\alpha = 0{,}05$.
+\begin{itemize}[leftmargin=*]
+	\item Si $p > 0{,}05$ : on ne rejette pas $H_0$, la normalité est acceptée.
+	\item Si $p < 0{,}05$ : on rejette $H_0$, la normalité est rejetée.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{fig23.png}
+	\caption{Résultats des tests de Shapiro-Wilk par combinaison.}
+\end{figure}
+
+Quelques $p$-values obtenues :
+\begin{itemize}[leftmargin=*]
+	\item $T = 60\,°C$, $Q_{\text{cat}} = 0{,}60\,\%$ : $p = 0{,}2196$.
+	\item $T = 60\,°C$, $Q_{\text{cat}} = 0{,}90\,\%$ : $p = 0{,}6369$.
+	\item $T = 70\,°C$, $Q_{\text{cat}} = 0{,}80\,\%$ : $p = 0{,}4633$.
+\end{itemize}
+
+La plus petite $p$-value obtenue est $0{,}2196$ parmi les 20 tests. Comme $0{,}2196 > 0{,}05$, on ne rejette pas $H_0$.
+
+\textbf{Conclusion :} les données suivent une distribution normale.
+
+\paragraph{Hypothèse 2 — Homogénéité des variances (Test de Hartley).}
+
+Le test de Hartley a été appliqué pour vérifier l'égalité des variances entre les 20 cellules expérimentales. Il repose sur le rapport :
+\[
+H = \frac{S^2_{\max}}{S^2_{\min}}
+\]
+où $S^2_{\max}$ et $S^2_{\min}$ sont respectivement la plus grande et la plus petite variance observée parmi les 20 groupes. Si les variances sont homogènes, ce rapport est proche de 1 ; sinon il croît. On compare ensuite $H$ à une valeur critique tabulée dépendant du nombre de groupes ($k = 20$), des degrés de liberté ($df = n - 1 = 2$) et du seuil $\alpha = 0{,}05$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig24.png}
+	\caption{Calcul du test de Hartley.}
+\end{figure}
+
+Le calcul donne $H = 19$. Le seuil critique tabulé pour $k = 12$ groupes et $df = 2$ vaut $714$ ; pour $k = 20$, le seuil est nécessairement supérieur. Dans tous les cas, $H = 19$ est très largement inférieur à $714$. L'hypothèse nulle n'est donc pas rejetée : \textbf{les variances sont homogènes} ($19 \ll 714$).
+
+En conclusion, les deux hypothèses sont validées, les résultats de l'ANOVA sont fiables.
+
+% ============================================================
+\section{Question 3 : Régression multiple sur la blancheur de la viscose}
+% ============================================================
+
+La blancheur de la viscose est un facteur important pour les scientifiques qui s'intéressent à la qualité des tissus. La blancheur dépend de la qualité de la pulpe et d'autres variables du processus de production :
+
+\begin{itemize}[leftmargin=*]
+	\item $x_1$ : la température du bain acide (en °C).
+	\item $x_2$ : la concentration en acide (en \%).
+	\item $x_3$ : la température de l'eau (en °C).
+	\item $x_4$ : la concentration en sulfure (en \%).
+	\item $x_5$ : la quantité d'agent de blanchiment au chlore (en lb/min).
+\end{itemize}
+
+La réponse $y$ correspond à la mesure de la blancheur de la viscose. Un indice de blancheur supérieur à 87\,\% est visé pour les applications sanitaires.
+
+\begin{tcolorbox}[enonce]
+Réalisez une étude de la corrélation entre les différentes variables explicatives $x_i$. Que pouvez-vous en conclure~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Étude de la corrélation entre les variables explicatives}
+% ------------------------------------------------------------
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{fig25.png}
+	\caption{Matrice de corrélation entre les variables explicatives.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{fig26.png}
+	\caption{Matrice de nuages de points (scatterplot matrix).}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{fig27.png}
+	\caption{$p$-values associées aux coefficients de corrélation.}
+\end{figure}
+
+Deux corrélations fortes ressortent clairement entre variables explicatives :
+
+\begin{itemize}[leftmargin=*]
+	\item La paire $(x_2, x_4)$ a un coefficient de $-0{,}8171$ : corrélation très forte négative entre la concentration en acide et la concentration en sulfure.
+	\item La paire $(x_1, x_5)$ a un coefficient de $-0{,}7872$ : corrélation forte négative entre la température du bain acide et la quantité de chlore.
+\end{itemize}
+
+Les autres paires présentent des corrélations modérées ($|r|$ entre $0{,}3$ et $0{,}6$) ou faibles ($|r| < 0{,}3$).
+
+Les $p$-values associées permettent de vérifier que les corrélations observées sont statistiquement significatives. Les paires $(x_2, x_4)$ et $(x_1, x_5)$ présentent un \textbf{risque de multicolinéarité avéré} : leurs coefficients de corrélation dépassent le seuil critique de $0{,}7$ et leurs $p$-values sont très inférieures à $0{,}05$, confirmant que ces corrélations ne sont pas dues au hasard.
+
+\begin{tcolorbox}[enonce]
+Déterminez le meilleur modèle de régression linéaire multiple pour estimer la blancheur de la viscose, $y$. Sur quels critères vous basez-vous pour construire ce modèle~?
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Détermination du meilleur modèle de régression}
+% ------------------------------------------------------------
+
+\subsubsection*{Critère n°1 : $R^2$ et $R^2$ ajusté}
+
+$R^2$ est le coefficient de détermination, compris entre 0 et 1. C'est le pourcentage de variabilité de la réponse expliquée par le modèle linéaire.
+
+Le $R^2$ ajusté est à maximiser. Contrairement au $R^2$ brut, il pénalise l'ajout de variables inutiles.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig28.png}
+	\caption{Résumé de l'ajustement du modèle complet à 5 variables.}
+\end{figure}
+
+Sur le modèle complet, $R^2 = 0{,}787$ mais $R^2_{\text{ajusté}} = 0{,}681$. L'écart d'environ $0{,}10$ suggère qu'on a des variables qui ne contribuent pas beaucoup.
+
+\subsubsection*{Critère n°2 : $p$-values des coefficients $a_i$}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fig29.png}
+	\caption{Estimations des coefficients du modèle complet et $p$-values.}
+\end{figure}
+
+Aucune variable n'est statistiquement significative au seuil $\alpha = 0{,}05$. Toutes les $p$-values sont largement supérieures à $0{,}05$, ce qui signifie qu'on ne peut rejeter l'hypothèse nulle $H_0 : \beta_i = 0$ pour aucun des coefficients.
+
+C'est un résultat typique d'un modèle souffrant de multicolinéarité ou de sur-paramétrisation :
+
+\begin{itemize}[leftmargin=*]
+	\item Le $R^2$ global de $0{,}787$ montre pourtant que le modèle explique pas mal de variance.
+	\item Mais aucun coefficient individuel n'est significatif.
+	\item Ce paradoxe (« $R^2$ élevé mais aucun coefficient significatif ») est le symptôme classique de la multicolinéarité. Les variables se partagent l'explication, et aucune ne ressort comme indispensable individuellement.
+\end{itemize}
+
+Ceci confirme qu'on doit réajuster le modèle. J'ai donc \textbf{exclu $x_5$} (agent blanchiment, avec la $p$-value la plus grande) et on constate que cela a fait augmenter le $R^2$ ajusté. Cela confirme que $x_5$ n'apportait que du bruit.
+
+\paragraph{Justification de l'élimination de $x_5$.} La $p$-value de $0{,}1842$ ne dit pas que « $x_5$ n'a aucun effet sur $y$ ». Elle dit : avec les données dont on dispose ($n = 16$), on ne peut pas affirmer avec 95\,\% de confiance que $x_5$ a un effet réel. Bien que l'agent de blanchiment puisse sembler intuitivement pertinent, le test $t$ de Student donne $p = 0{,}1842 > 0{,}05$, donc on ne peut pas rejeter $H_0 : \beta_5 = 0$. De plus, le coefficient estimé est négatif ($-51{,}55$), ce qui est physiquement incohérent et suggère un problème de multicolinéarité ou de variable non pertinente. Selon le principe de parcimonie, on retire donc cette variable.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fig30.png}
+	\caption{Modèle après élimination de $x_5$.}
+\end{figure}
+
+\paragraph{Analyse des $p$-values du nouveau modèle.}
+Les $p$-values ont toutes diminué et certaines sont sur le point de devenir significatives. J'ai continué à éliminer pour franchir le seuil de $0{,}05$ :
+\begin{itemize}[leftmargin=*]
+	\item Retrait de la \textbf{concentration en sulfure} car elle a la plus grande $p$-value ($0{,}3684$).
+	\item Retrait de la \textbf{température de l'eau} qui reste non significative avec $p = 0{,}1478$.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fig31.png}
+	\caption{Modèle après élimination de la concentration en sulfure.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\textwidth]{fig32.png}
+	\caption{Modèle après élimination de la température de l'eau.}
+\end{figure}
+
+\subsubsection*{Critère n°3 : Corrélation entre les régresseurs (VIF)}
+
+Le modèle retenu présente des VIF de $1{,}085$ pour les deux variables explicatives, très inférieurs au seuil critique de $5$. Il n'y a donc aucun problème de multicolinéarité : les coefficients estimés sont stables et interprétables individuellement.
+
+\paragraph{Calcul d'interprétation.}
+Le VIF se calcule par :
+\[
+\text{VIF} = \frac{1}{1 - R^2_i}
+\]
+Avec VIF = $1{,}108$, on en déduit $R^2_i \approx 0{,}098$, soit une corrélation faible entre les régresseurs.
+
+\subsubsection*{Critère n°4 : BIC (Bayesian Information Criterion)}
+
+\[
+\text{BIC} = -2\ln(L) + k \cdot \ln(n)
+\]
+
+C'est un indicateur de qualité d'ajustement sur base des données, tenant compte du nombre de données et du nombre de paramètres.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{fig34.png}
+	\caption{Comparaison des critères $R^2$, $R^2$ ajusté, $p$-values et BIC pour les différents modèles.}
+\end{figure}
+
+Le modèle à 3 régresseurs $(x_1, x_2, x_3)$ présente un $R^2$ ajusté légèrement supérieur ($0{,}706$ contre $0{,}674$) et un BIC légèrement plus faible ($127{,}27$ contre $127{,}41$). Cependant, la variable $x_3$ (Température eau) y présente une $p$-value de $0{,}1478 > 0{,}05$, donc non significative. Selon le principe de parcimonie et conformément à la procédure d'élimination descendante, on retient le \textbf{modèle à 2 régresseurs} dont toutes les variables sont significatives à 1\,\%.
+
+\subsubsection*{Équation du modèle final}
+
+\begin{equation}
+	\boxed{\hat{y} = 7{,}957 + 2{,}138 \, x_1 - 59{,}438 \, x_2}
+\end{equation}
+
+\noindent Avec :
+\begin{itemize}[leftmargin=*]
+	\item $y$ = blancheur de la viscose (\%).
+	\item $x_1$ = température du bain acide (°C).
+	\item $x_2$ = concentration en acide (\%).
+\end{itemize}
+
+\paragraph{Interprétation physique.}
+\begin{itemize}[leftmargin=*]
+	\item \textbf{Coefficient de $x_1$ = +2,138} : à concentration d'acide fixée, une augmentation de 1\,°C de la température du bain acide augmente la blancheur de $2{,}14$ points. Plausible physiquement (la chaleur favorise les réactions de blanchiment).
+	\item \textbf{Coefficient de $x_2$ = $-59{,}44$} : à température fixée, une augmentation de 1\,\% de la concentration en acide diminue la blancheur de $59{,}4$ points. Le coefficient paraît énorme, mais c'est parce que la concentration en acide varie probablement sur une plage très étroite (typiquement quelques pour-cent). Physiquement, un acide trop concentré pourrait endommager les fibres et altérer la blancheur, ce qui est cohérent.
+\end{itemize}
+
+\begin{tcolorbox}[enonce]
+Vérifiez les trois hypothèses afin de valider votre modèle.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Validation du modèle}
+% ------------------------------------------------------------
+
+\paragraph{Multicolinéarité (VIF).}
+Les VIF de $1{,}085$ sont très inférieurs au seuil critique de 5 : aucun problème de multicolinéarité.
+
+\paragraph{Normalité des résidus.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{fig36.png}
+	\caption{Tests de normalité des résidus (Shapiro-Wilk et Anderson-Darling).}
+\end{figure}
+
+Test de Shapiro-Wilk : $p\text{-value} = 0{,}9154$, bien supérieure à $0{,}05$. On ne rejette pas $H_0$ : les résidus sont normalement distribués. Le test d'Anderson-Darling confirme ($p = 0{,}9764$). La moyenne des résidus est numériquement nulle ($\mu \approx -2{,}66 \times 10^{-15}$).
+
+\paragraph{Homoscédasticité des résidus.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{fig37.png}
+	\caption{Graphique des résidus en fonction des valeurs prévues et résidus de Student.}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+	\item Aucun effet d'entonnoir : la dispersion verticale est globalement constante de gauche à droite.
+	\item Pas de courbure systématique : pas de forme en U ou en U inversé qui suggérerait un terme non linéaire manquant.
+	\item Points dispersés autour de zéro : les résidus sont équilibrés au-dessus et en-dessous de la ligne $y = 0$.
+\end{itemize}
+
+Le graphique des résidus en fonction des valeurs prévues ne révèle aucune structure particulière. La dispersion des résidus est approximativement constante sur toute la plage des valeurs prédites, validant ainsi l'hypothèse d'homoscédasticité.
+
+\begin{tcolorbox}[enonce]
+Estimez la blancheur de la viscose, $y$, pour les mesures suivantes~: $x_1 = 50\,°\text{C}$, $x_2 = 0{,}457\,\%$, $x_3 = 87\,°\text{C}$, $x_4 = 0{,}201\,\%$ et $x_5 = 0{,}559\,\text{lb/min}$.
+\end{tcolorbox}
+
+% ------------------------------------------------------------
+\subsection{Estimation de la blancheur pour des valeurs données}
+% ------------------------------------------------------------
+
+\noindent On souhaite estimer $y$ pour :
+\begin{itemize}[leftmargin=*]
+	\item $x_1 = 50\,°C$
+	\item $x_2 = 0{,}457\,\%$
+	\item $x_3 = 87\,°C$
+	\item $x_4 = 0{,}201\,\%$
+	\item $x_5 = 0{,}559\,\text{lb/min}$
+\end{itemize}
+
+\paragraph{Calcul manuel.}
+\begin{align*}
+	\hat{y} &= 7{,}957 + 2{,}138 \times 50 - 59{,}438 \times 0{,}457 \\
+	&= 7{,}957 + 106{,}900 - 27{,}163 \\
+	&\approx 87{,}68\,\%
+\end{align*}
+
+
+\paragraph{Confirmation par JMP.}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.65\textwidth]{fig35.png}
+	\caption{Expression de la prévision dans JMP pour le modèle retenu.}
+\end{figure}
+
+JMP donne $\hat{y} = 87{,}68\,\%$ avec un intervalle de prédiction individuel à 95\,\% de $[64{,}45\,\% \,;\, 110{,}92\,\%]$.
+
+\paragraph{Conclusion.}
+En appliquant le modèle de régression retenu avec $x_1 = 50\,°C$ et $x_2 = 0{,}457\,\%$, on obtient une blancheur estimée de $\hat{y} \approx 87{,}68\,\%$. Les variables $x_3$, $x_4$ et $x_5$ ne sont pas utilisées car elles ont été retirées du modèle lors de la procédure d'élimination descendante.
+
+L'intervalle de prédiction individuel à 95\,\% est très large : $[64{,}45\,;\,110{,}92]\,\%$, soit une demi-largeur d'environ $\pm 23$ points autour de la valeur prédite.
+
+Bien que la prédiction ponctuelle ($87{,}68\,\%$) dépasse de justesse le seuil sanitaire de 87\,\%, l'intervalle de prédiction inclut largement des valeurs inférieures à ce seuil. Il est donc \textbf{impossible de garantir avec 95\,\% de confiance} que ces conditions opératoires produiront une viscose conforme aux exigences sanitaires. Pour une production sanitaire fiable, il faudrait viser des conditions donnant une prédiction nettement supérieure à 87\,\%, ou améliorer le modèle en augmentant le nombre d'observations pour réduire l'incertitude.
+
+\end{document}
